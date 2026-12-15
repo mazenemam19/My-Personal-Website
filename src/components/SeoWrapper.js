@@ -1,8 +1,32 @@
 import React from "react";
+import { graphql, useStaticQuery } from "gatsby";
 import { Seo } from "gatsby-theme-portfolio-minimal";
 import { Helmet } from "react-helmet";
 
 const SeoWrapper = ({ title, description, useTitleTemplate }) => {
+    const { allSettingsJson } = useStaticQuery(graphql`
+        query SeoWrapperSocialImage {
+            allSettingsJson: allContentJson {
+                settings: nodes {
+                    siteMetadata {
+                        siteUrl
+                        thumbnail {
+                            childImageSharp {
+                                original {
+                                    src
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    `);
+    const siteMetadata = allSettingsJson.settings[0].siteMetadata;
+    const thumbnailUrl = siteMetadata.thumbnail
+        ? (siteMetadata.siteUrl + siteMetadata.thumbnail.childImageSharp.original.src).replace(/([^:]\/)\/+/g, '$1')
+        : undefined;
+
     const schemaOrgJSONLD = [
         {
             "@context": "http://schema.org",
@@ -37,6 +61,7 @@ const SeoWrapper = ({ title, description, useTitleTemplate }) => {
                 <script type="application/ld+json">
                     {JSON.stringify(schemaOrgJSONLD)}
                 </script>
+                {thumbnailUrl && <meta property="twitter:image" content={thumbnailUrl} />}
             </Helmet>
         </>
     );
