@@ -11,13 +11,18 @@ import {
 import SeoWrapper from "../components/SeoWrapper";
 import { TestimonialsSection } from "../components/TestimonialsSection";
 import testimonialsData from "../../content/sections/testimonials/testimonials.json";
+import settings from "../../content/settings.json";
 
 import "./index.css"
 
 export default function IndexPage() {
   return (
     <>
-      <SeoWrapper title="Mazen Emam" />
+      <SeoWrapper
+        title="Mazen Emam — Software Engineer"
+        description={settings.siteMetadata.description}
+        useTitleTemplate={false}
+      />
       <Page useSplashScreenAnimation>
         <HeroSection sectionId="hero" />
         <ArticlesSection sectionId='articles' heading='Latest Articles' sources={["Blog"]} />
