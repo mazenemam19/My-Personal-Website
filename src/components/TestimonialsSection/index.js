@@ -46,22 +46,24 @@ export function TestimonialsSection(props) {
     return (
         <Section anchor={props.sectionId}>
             <h3 className={classes.SectionHeading}>
-                <span>{props.heading}</span>
                 <button
                     type="button"
                     className={classes.CopyLinkButton}
                     onClick={handleCopyLink}
                     aria-label={`Copy link to ${props.heading}`}
                 >
-                    {copied ? (
-                        <svg aria-hidden="true" viewBox="0 0 24 24">
-                            <path d="M9 16.17 4.83 12 3.41 13.41 9 19l12-12-1.41-1.41z" />
-                        </svg>
-                    ) : (
-                        <svg aria-hidden="true" viewBox="0 0 24 24">
-                            <path d="M3.9 12c0-1.16.94-2.1 2.1-2.1h4V8H6a4 4 0 0 0 0 8h4v-1.9H6a2.1 2.1 0 0 1-2.1-2.1ZM8 13h8v-2H8v2Zm10-5h-4v1.9h4a2.1 2.1 0 1 1 0 4.2h-4V16h4a4 4 0 1 0 0-8Z" />
-                        </svg>
-                    )}
+                    <span>{props.heading}</span>
+                    <span className={classes.CopyLinkIcon} aria-hidden="true">
+                        {copied ? (
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17 4.83 12 3.41 13.41 9 19l12-12-1.41-1.41z" />
+                            </svg>
+                        ) : (
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3.9 12c0-1.16.94-2.1 2.1-2.1h4V8H6a4 4 0 0 0 0 8h4v-1.9H6a2.1 2.1 0 0 1-2.1-2.1ZM8 13h8v-2H8v2Zm10-5h-4v1.9h4a2.1 2.1 0 1 1 0 4.2h-4V16h4a4 4 0 1 0 0-8Z" />
+                            </svg>
+                        )}
+                    </span>
                 </button>
             </h3>
             <span className={copyError ? classes.CopyError : classes.VisuallyHidden} role="status">
