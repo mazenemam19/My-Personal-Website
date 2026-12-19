@@ -1,3 +1,80 @@
+.SectionHeading {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 2rem;
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+}
+
+.CopyLinkButton {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.25rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.SectionHeading:hover .CopyLinkButton,
+.CopyLinkButton:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.CopyLinkButton:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.CopyLinkButton:hover {
+    background: var(--tertiary-color);
+}
+
+.CopyLinkButton svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: currentColor;
+}
+
+.CopyError {
+    display: block;
+    margin: -1rem 0 2rem;
+    color: var(--subtext-color);
+    font-size: 0.875rem;
+}
+
+.VisuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (hover: none) {
+    .CopyLinkButton {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
 .Testimonials {
     display: flex;
     flex-direction: column;
