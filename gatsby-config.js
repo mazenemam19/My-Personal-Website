@@ -111,6 +111,40 @@ module.exports = {
           path: "/blog", // Defines the slug for the blog listing page
           usePathPrefixForArticles: true, // Default true (i.e. path will be /blog/first-article)
         },
+        disableGatsbyPluginOffline: true,
+      },
+    },
+    {
+      resolve: `gatsby-plugin-offline`,
+      options: {
+        workboxConfig: {
+          cacheId: `mazen-personal-website`,
+          runtimeCaching: [
+            {
+              urlPattern: /(\.js$|static\/)/,
+              handler: `CacheFirst`,
+            },
+            {
+              urlPattern: /\.css$/,
+              handler: `NetworkFirst`,
+              options: {
+                networkTimeoutSeconds: 3,
+              },
+            },
+            {
+              urlPattern: /^https?:.*\/page-data\/.*\.json/,
+              handler: `StaleWhileRevalidate`,
+            },
+            {
+              urlPattern: /^https?:.*\.(png|jpg|jpeg|webp|avif|svg|gif|tiff|woff|woff2|json)$/,
+              handler: `StaleWhileRevalidate`,
+            },
+            {
+              urlPattern: /^https?:\/\/fonts\.googleapis\.com\/css/,
+              handler: `StaleWhileRevalidate`,
+            },
+          ],
+        },
       },
     },
   ],
