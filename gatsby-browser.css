@@ -1,3 +1,18 @@
-.markdown img {
-    object-fit: contain !important;
+/*
+ * The theme (gatsby-theme-portfolio-minimal) caps every article image at
+ * 660px height with object-fit: cover and overflow: hidden — vertical
+ * (portrait) images get cropped. Override with higher-specificity
+ * selectors; theme classes are CSS-module hashed like
+ * "style-module--Article--<hash>", so match on "--Article--".
+ */
+
+article[class*="--Article--"] .gatsby-resp-image-wrapper,
+article[class*="--Article--"] .gatsby-resp-image-background-image {
+    max-height: none;
+    overflow: visible;
+}
+
+article[class*="--Article--"] img {
+    max-height: none;
+    object-fit: contain;
 }

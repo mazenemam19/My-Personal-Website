@@ -15,6 +15,7 @@ public
 .husky
 .vscode
 .playwright-mcp
+.openclaw
 
 # misc
 .DS_Store

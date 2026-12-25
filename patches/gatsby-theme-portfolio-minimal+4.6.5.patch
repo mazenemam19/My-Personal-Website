@@ -1,0 +1,13 @@
+diff --git a/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/query.js b/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/query.js
+index 8a3d916..a213012 100644
+--- a/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/query.js
++++ b/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/query.js
+@@ -8,7 +8,7 @@ module.exports = {
+                         caption
+                         src {
+                             childImageSharp {
+-                                gatsbyImageData(width: 660, height: 400, placeholder: BLURRED)
++                                gatsbyImageData(width: 1920, quality: 90, placeholder: BLURRED)
+                             }
+                         }
+                     }
