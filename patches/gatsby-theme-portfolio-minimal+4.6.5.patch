@@ -1,3 +1,65 @@
+diff --git a/node_modules/gatsby-theme-portfolio-minimal/src/components/Seo/index.tsx b/node_modules/gatsby-theme-portfolio-minimal/src/components/Seo/index.tsx
+index b087cef..70b575d 100644
+--- a/node_modules/gatsby-theme-portfolio-minimal/src/components/Seo/index.tsx
++++ b/node_modules/gatsby-theme-portfolio-minimal/src/components/Seo/index.tsx
+@@ -8,6 +8,7 @@ interface SeoProps {
+     useTitleTemplate?: boolean;
+     noIndex?: boolean;
+     description?: string;
++    image?: string;
+ }
+ 
+ export function Seo(props: SeoProps): React.ReactElement {
+@@ -18,6 +19,12 @@ export function Seo(props: SeoProps): React.ReactElement {
+         ? (siteMetadata.siteUrl + siteMetadata.thumbnail.childImageSharp.original.src).replace(/([^:]\/)\/+/g, '$1')
+         : undefined;
+ 
++    const imageUrl = props.image
++        ? /^https?:\/\//.test(props.image)
++            ? props.image
++            : (siteMetadata.siteUrl + '/' + props.image.replace(/^\/+/, '')).replace(/([^:]\/)\/+/g, '$1')
++        : thumbnailUrl;
++
+     return (
+         <Helmet
+             title={siteMetadata.title}
+@@ -29,10 +36,11 @@ export function Seo(props: SeoProps): React.ReactElement {
+             <meta property="og:title" content={siteMetadata.title} />
+             <meta property="og:site_name" content={siteMetadata.title} />
+             <meta property="og:url" content={siteMetadata.siteUrl + location.pathname} />
+-            {thumbnailUrl && <meta property="og:image" content={thumbnailUrl} />}
++            {imageUrl && <meta property="og:image" content={imageUrl} />}
+             <meta property="og:description" content={siteMetadata.description} />
+             <meta property="og:type" content="website" />
+-            <meta property="twitter:card" content="summary" />
++            <meta property="twitter:card" content={props.image ? 'summary_large_image' : 'summary'} />
++            {props.image && imageUrl && <meta name="twitter:image" content={imageUrl} />}
+             <meta property="twitter:creator" content={siteMetadata.author} />
+             <meta property="twitter:title" content={siteMetadata.title} />
+             <meta property="twitter:description" content={siteMetadata.description} />
+diff --git a/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/index.tsx b/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/index.tsx
+index 3ed4a71..7dc5342 100644
+--- a/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/index.tsx
++++ b/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/index.tsx
+@@ -21,9 +21,17 @@ interface ArticleTemplateProps {
+ 
+ export default function ArticleTemplate(props: ArticleTemplateProps): React.ReactElement {
+     const article = props.pageContext.article;
++    const bannerImage = (article.banner?.src?.childImageSharp?.gatsbyImageData as any)?.images?.fallback?.src as
++        | string
++        | undefined;
+     return (
+         <>
+-            <Seo title={article.title} description={article.description || undefined} useTitleTemplate={true} />
++            <Seo
++                title={article.title}
++                description={article.description || undefined}
++                useTitleTemplate={true}
++                image={bannerImage}
++            />
+             <Page>
+                 <article className={classes.Article}>
+                     <div className={classes.Breadcrumb}>
 diff --git a/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/query.js b/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/query.js
 index 8a3d916..a213012 100644
 --- a/node_modules/gatsby-theme-portfolio-minimal/src/templates/Article/query.js
