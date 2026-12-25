@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "Personal Website V1",
   "scripts": {
-    "postinstall": "patch-package",
     "clean": "gatsby clean",
     "develop": "gatsby develop",
     "build": "gatsby build",
@@ -43,8 +42,5 @@
     "animations",
     "dark-mode",
     "gdpr-compliant"
-  ],
-  "devDependencies": {
-    "patch-package": "^8.0.1"
-  }
+  ]
 }
