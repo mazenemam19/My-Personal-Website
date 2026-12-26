@@ -7,6 +7,7 @@ import { Seo } from 'gatsby-theme-portfolio-minimal/src/components/Seo';
 import { AuthorSnippet } from 'gatsby-theme-portfolio-minimal/src/components/AuthorSnippet';
 import { ArticleTemplateData } from 'gatsby-theme-portfolio-minimal/src/templates/Article/data';
 import * as classes from 'gatsby-theme-portfolio-minimal/src/templates/Article/style.module.css';
+import * as end from './post_end.module.css';
 
 require('gatsby-theme-portfolio-minimal/src/globalStyles/prism.css');
 
@@ -127,58 +128,58 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                             ))}
                     </section>
 
-                    {/* Share strip: the referral loop the 0-backlink report says we need. */}
-                    <section aria-label="Share this article" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '1.5rem 0' }}>
+                    {/* Share chips: the referral loop the 0-backlink report says we need. */}
+                    <section aria-label="Share this article" className={end.ShareRow}>
+                        <span className={end.ShareLabel}>Share</span>
                         <a
+                            className={end.ShareChip}
                             href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Share on LinkedIn
+                            in&nbsp;LinkedIn
                         </a>
-                        <a href={`https://x.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener noreferrer">
-                            Share on X
+                        <a className={end.ShareChip} href={`https://x.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener noreferrer">
+                            𝕏&nbsp;Post
                         </a>
-                        <a href={`${SITE_URL}/rss.xml`}>RSS</a>
+                        <a className={end.ShareChip} href={`${SITE_URL}/rss.xml`}>
+                            ⊞&nbsp;RSS
+                        </a>
                     </section>
 
                     {/* Prev/Next: no more dead ends at the scroll bottom. */}
-                    <nav aria-label="Article navigation" style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', margin: '2rem 0', flexWrap: 'wrap' }}>
-                        <div>
-                            {newer && (
-                                <Link to={newer.slug}>
-                                    &#8593; Newer: {newer.title}
+                    {(newer || older) && (
+                        <nav aria-label="Article navigation" className={end.Pager}>
+                            {newer ? (
+                                <Link to={newer.slug} className={end.PagerCard}>
+                                    <span className={end.PagerDir}>↑ Newer</span>
+                                    <span className={end.PagerTitle}>{newer.title}</span>
                                 </Link>
+                            ) : (
+                                <span />
                             )}
-                        </div>
-                        <div>
                             {older && (
-                                <Link to={older.slug}>
-                                    &#8595; Older: {older.title}
+                                <Link to={older.slug} className={[end.PagerCard, end.PagerCardNext].join(' ')}>
+                                    <span className={end.PagerDir}>↓ Older</span>
+                                    <span className={end.PagerTitle}>{older.title}</span>
                                 </Link>
                             )}
-                        </div>
-                    </nav>
+                        </nav>
+                    )}
 
                     {/* Hire CTA at the moment of highest trust. */}
-                    <section
-                        aria-label="Work with me"
-                        style={{
-                            border: '1px solid var(--primary-color, #333)',
-                            borderRadius: '8px',
-                            padding: '1.25rem 1.5rem',
-                            margin: '2rem 0',
-                        }}
-                    >
-                        <h2 style={{ marginTop: 0 }}>Want this kind of thinking on your team?</h2>
-                        <p>
-                            I&apos;m a frontend engineer (React/TypeScript, 4 yrs) based in Germany and open to new
-                            roles. Grab my CV or drop me a line.
+                    <section aria-label="Work with me" className={end.Cta}>
+                        <h2 className={end.CtaTitle}>Want this kind of thinking on your team?</h2>
+                        <p className={end.CtaText}>
+                            Frontend engineer — React, TypeScript, 4 years, based in Germany, open to new roles.
                         </p>
-                        <p style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                            <a href={`${SITE_URL}/Mazen_Emam_Software_Engineer_Fulltime.pdf`}>Download CV</a>
-                            <a href="mailto:mazenemam19@proton.me">mazenemam19@proton.me</a>
-                            <Link to="/#contact">Contact section</Link>
+                        <p className={end.CtaActions}>
+                            <a className={end.CtaPrimary} href={`${SITE_URL}/Mazen_Emam_Software_Engineer_Fulltime.pdf`}>
+                                Download CV
+                            </a>
+                            <a className={end.CtaGhost} href="mailto:mazenemam19@proton.me">
+                                mazenemam19@proton.me
+                            </a>
                         </p>
                     </section>
 
