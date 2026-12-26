@@ -120,6 +120,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    font-size: 1.125rem; /* 18px — home Contact email measures 18px */
     color: var(--subtext-color);
     font-weight: 400;
     text-decoration: underline;
