@@ -115,19 +115,19 @@
     box-shadow: 0 6px 18px var(--box-shadow-hover-color);
 }
 
+/* Same face as the home Contact section's email: measured — rgb(170,170,170) = subtext, w400, underlined. */
 .Mail {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--text-color);
+    color: var(--subtext-color);
     font-weight: 400;
-    text-decoration: none;
-    border-bottom: 1px solid var(--subtext-color);
+    text-decoration: underline;
 }
 
 .Mail:hover,
 .Mail:active {
-    border-bottom-color: var(--primary-color);
+    opacity: 0.75;
 }
 
 /* ── 5: pager as plain text links ────────────────────── */
