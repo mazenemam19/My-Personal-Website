@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import { Page } from 'gatsby-theme-portfolio-minimal/src/components/Page';
 import { Seo } from 'gatsby-theme-portfolio-minimal/src/components/Seo';
-import { AuthorSnippet } from 'gatsby-theme-portfolio-minimal/src/components/AuthorSnippet';
+import { useSiteMetadata } from 'gatsby-theme-portfolio-minimal/src/hooks/useSiteMetadata';
 import { ArticleTemplateData } from 'gatsby-theme-portfolio-minimal/src/templates/Article/data';
 import * as classes from 'gatsby-theme-portfolio-minimal/src/templates/Article/style.module.css';
 import * as end from './post_end.module.css';
@@ -28,6 +28,7 @@ const SITE_URL = 'https://mazenemam19.vercel.app';
 
 export default function ArticleTemplate(props: ArticleTemplateProps): React.ReactElement {
     const article = props.pageContext.article;
+    const { author, avatar, bio } = useSiteMetadata();
     const bannerImage = article.banner?.src?.childImageSharp?.gatsbyImageData.images.fallback?.src;
 
     // Full ordered list (newest first) to derive prev/next without build-time plumbing.
@@ -120,34 +121,56 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                     )}
                     <section className={classes.Body}>
                         <div className={classes.Content} dangerouslySetInnerHTML={{ __html: article.body }} />
-                        {article.keywords &&
-                            article.keywords.map((keyword, key) => (
-                                <span key={key} className={classes.Keyword}>
-                                    {keyword}
-                                </span>
-                            ))}
                     </section>
 
-                    {/* Share chips: the referral loop the 0-backlink report says we need. */}
-                    <section aria-label="Share this article" className={end.ShareRow}>
-                        <span className={end.ShareLabel}>Share</span>
-                        <a
-                            className={end.ShareChip}
-                            href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            in&nbsp;LinkedIn
-                        </a>
-                        <a className={end.ShareChip} href={`https://x.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener noreferrer">
-                            𝕏&nbsp;Post
-                        </a>
-                        <a className={end.ShareChip} href={`${SITE_URL}/rss.xml`}>
-                            ⊞&nbsp;RSS
-                        </a>
+                    {/* Row 1: tags + share, one line, thin divider below. */}
+                    <div className={end.MetaRow}>
+                        <span className={end.Tags}>
+                            {article.keywords &&
+                                article.keywords.map((keyword, key) => (
+                                    <span key={key} className={classes.Keyword}>
+                                        {keyword}
+                                    </span>
+                                ))}
+                        </span>
+                        <span aria-label="Share this article" className={end.Share}>
+                            Share:
+                            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener noreferrer">
+                                LinkedIn
+                            </a>
+                            <a href={`https://x.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener noreferrer">
+                                X
+                            </a>
+                            <a href={`${SITE_URL}/rss.xml`}>RSS</a>
+                        </span>
+                    </div>
+
+                    {/* Row 2: author block, left-aligned to post text edge, CTA inside. */}
+                    <section aria-label="About the author" className={end.Author}>
+                        {avatar?.childImageSharp?.gatsbyImageData && (
+                            <GatsbyImage
+                                image={avatar.childImageSharp.gatsbyImageData}
+                                alt={author}
+                                className={end.Avatar}
+                            />
+                        )}
+                        <div className={end.AuthorBody}>
+                            <h2 className={end.AuthorName}>{author}</h2>
+                            <p className={end.AuthorBio}>{bio}</p>
+                            <p className={end.CtaHeading}>Want this kind of thinking on your team?</p>
+                            <p className={end.CtaSub}>I&apos;m open to 20 h/week frontend roles.</p>
+                            <p className={end.CtaActions}>
+                                <a className={end.CtaButton} href={`${SITE_URL}/Mazen_Emam_Software_Engineer_Fulltime.pdf`}>
+                                    Download CV
+                                </a>
+                                <a className={end.Mail} href="mailto:mazenemam19@proton.me">
+                                    mazenemam19@proton.me
+                                </a>
+                            </p>
+                        </div>
                     </section>
 
-                    {/* Prev/Next: no more dead ends at the scroll bottom. */}
+                    {/* Row 3: newer/older cards, last. */}
                     {(newer || older) && (
                         <nav aria-label="Article navigation" className={end.Pager}>
                             {newer ? (
@@ -166,26 +189,6 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                             )}
                         </nav>
                     )}
-
-                    {/* Hire CTA: heading kept per Mazen's pick; author byline stays the theme's clean snippet below. */}
-                    <section aria-label="Work with me" className={end.Cta}>
-                        <h2 className={end.CtaTitle}>Want this kind of thinking on your team?</h2>
-                        <p className={end.CtaText}>
-                            I&apos;m open to new frontend roles in Germany — React, TypeScript, 4 years in production.
-                        </p>
-                        <p className={end.CtaActions}>
-                            <a className={end.CtaPrimary} href={`${SITE_URL}/Mazen_Emam_Software_Engineer_Fulltime.pdf`}>
-                                Download CV
-                            </a>
-                            <a className={end.CtaGhost} href="mailto:mazenemam19@proton.me">
-                                mazenemam19@proton.me
-                            </a>
-                        </p>
-                    </section>
-
-                    <section className={classes.Footer}>
-                        <AuthorSnippet />
-                    </section>
                 </article>
             </Page>
         </>

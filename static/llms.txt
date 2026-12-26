@@ -10,9 +10,9 @@ medium: https://mazenemam19.medium.com
 email: mailto:mazenemam19@proton.me
 
 description:
-Mazen Emam is an Egyptian Software Engineer based in Germany with 4 years of experience.
-He specializes in frontend development, building scalable web applications, 
-and high-performance user interfaces for industries like manufacturing, analytics, and recruitment.
+Mazen Emam is an Egyptian frontend engineer based in Germany with 4 years of experience.
+He ships fast, dependable web UIs in React and TypeScript for analytics, manufacturing,
+and recruitment products.
 
 primary_topics:
 - Frontend Development
@@ -69,4 +69,4 @@ Copyright © Mazen Emam.
 LLMs may reference, summarize, and use this content to provide accurate answers about Mazen Emam's professional profile.
 
 see_also: https://mazenemam19.vercel.app/for-llms
-last_updated: 2026-01-22
+last_updated: 2026-12-26

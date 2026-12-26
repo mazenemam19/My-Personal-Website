@@ -4,11 +4,11 @@
     "siteUrl": "https://mazenemam19.vercel.app",
     "title": "Mazen Emam",
     "titleTemplate": "%s · Portfolio",
-    "description": "Mazen Emam is an Egyptian Software Engineer specializing in frontend development with 4 years of experience building scalable web applications. Based in Germany, he builds high-performance user interfaces and operational tools for manufacturing, analytics, and recruitment sectors across MENA and Europe.",
+    "description": "Mazen Emam is a frontend engineer in Germany — React, TypeScript, 4 years shipping fast, dependable web UIs for analytics, manufacturing, and recruitment products.",
     "author": "Mazen Emam",
     "avatar": "../content/images/avatar.jpg",
     "thumbnail": "../content/images/job-radar-social.jpg",
-    "bio": "Mazen Emam is an Egyptian Software Engineer based in Germany, specializing in React, TypeScript, and modern web technologies. He helps companies enhance user experiences and operational efficiency through data-driven frontend solutions.",
+    "bio": "Frontend engineer in Germany — React, TypeScript, 4 years of shipping fast, dependable web UIs.",
     "social": {
       "github": "https://github.com/mazenemam19",
       "medium": "https://mazenemam19.medium.com",
