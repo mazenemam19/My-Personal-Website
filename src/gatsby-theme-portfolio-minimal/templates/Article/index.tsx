@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import { Page } from 'gatsby-theme-portfolio-minimal/src/components/Page';
 import { Seo } from 'gatsby-theme-portfolio-minimal/src/components/Seo';
-import { AuthorSnippet } from 'gatsby-theme-portfolio-minimal/src/components/AuthorSnippet';
+import { useSiteMetadata } from 'gatsby-theme-portfolio-minimal/src/hooks/useSiteMetadata';
 import { ArticleTemplateData } from 'gatsby-theme-portfolio-minimal/src/templates/Article/data';
 import * as classes from 'gatsby-theme-portfolio-minimal/src/templates/Article/style.module.css';
 import * as end from './post_end.module.css';
@@ -28,6 +28,7 @@ const SITE_URL = 'https://mazenemam19.vercel.app';
 
 export default function ArticleTemplate(props: ArticleTemplateProps): React.ReactElement {
     const article = props.pageContext.article;
+    const { avatar } = useSiteMetadata();
     const bannerImage = article.banner?.src?.childImageSharp?.gatsbyImageData.images.fallback?.src;
 
     // Full ordered list (newest first) to derive prev/next without build-time plumbing.
@@ -167,9 +168,21 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                         </nav>
                     )}
 
-                    {/* Hire CTA at the moment of highest trust. */}
-                    <section aria-label="Work with me" className={end.Cta}>
-                        <h2 className={end.CtaTitle}>Want this kind of thinking on your team?</h2>
+                    {/* Author = CTA, one section: byline, pitch, CV/email. Replaces the theme's AuthorSnippet. */}
+                    <section aria-label="About the author" className={end.Cta}>
+                        <div className={end.CtaHead}>
+                            {avatar?.childImageSharp?.gatsbyImageData && (
+                                <GatsbyImage
+                                    image={avatar.childImageSharp.gatsbyImageData}
+                                    alt="Mazen Emam"
+                                    className={end.CtaAvatar}
+                                />
+                            )}
+                            <div>
+                                <span className={end.CtaByline}>Written by</span>
+                                <h2 className={end.CtaTitle}>Mazen Emam</h2>
+                            </div>
+                        </div>
                         <p className={end.CtaText}>
                             Frontend engineer — React, TypeScript, 4 years, based in Germany, open to new roles.
                         </p>
@@ -181,10 +194,6 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                                 mazenemam19@proton.me
                             </a>
                         </p>
-                    </section>
-
-                    <section className={classes.Footer}>
-                        <AuthorSnippet />
                     </section>
                 </article>
             </Page>
