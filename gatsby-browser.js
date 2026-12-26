@@ -46,8 +46,68 @@ function scrollToHash() {
   observer.observe(document.body, { childList: true, subtree: true });
 }
 
-export const onInitialClientRender = scrollToHash;
-export const onRouteUpdate = scrollToHash;
+// --- GA4 custom events (Mazen's "measure behavior" order, 26.12.2026) ---
+// Delegated listeners: no theme components to touch. Fires resume_download,
+// contact_click, external_link_click, scroll_depth — GA4 reported "Key events: 0"
+// because nothing was ever instrumented.
+let maxSeenPercent = 0;
+let depthPath = "/";
+
+function sendGaEvent(name, params) {
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+  }
+}
+
+function registerGaEvents() {
+  if (typeof window === "undefined" || process.env.NODE_ENV !== "production") return;
+  depthPath = window.location.pathname;
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const pct = Math.floor((window.scrollY / scrollable) * 100);
+      for (const t of [25, 50, 75, 100]) {
+        if (pct >= t && maxSeenPercent < t) {
+          maxSeenPercent = t;
+          sendGaEvent("scroll_depth", { percent: t, path: depthPath });
+        }
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      const anchor = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (!anchor || !anchor.href) return;
+      const href = anchor.getAttribute("href") || "";
+      if (href.startsWith("mailto:")) sendGaEvent("contact_click", { method: "email" });
+      else if (/\.pdf(\?|$)/i.test(href))
+        sendGaEvent("resume_download", { file: href.split("/").pop() });
+      else if (/^https?:\/\//.test(href) && anchor.host !== window.location.host)
+        sendGaEvent("external_link_click", { out_url: anchor.href, out_host: anchor.host });
+    },
+    true
+  );
+}
+
+export const onInitialClientRender = () => {
+  registerGaEvents();
+  scrollToHash();
+};
+
+export const onRouteUpdate = () => {
+  if (typeof window !== "undefined") {
+    maxSeenPercent = 0;
+    depthPath = window.location.pathname;
+  }
+  scrollToHash();
+};
 
 export const wrapPageElement = ({ element, props }) => {
   const pathname = props?.path

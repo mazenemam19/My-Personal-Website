@@ -7,7 +7,13 @@ module.exports = {
     siteUrl: `https://mazenemam19.vercel.app`,
   },
   plugins: [
-    `gatsby-plugin-sitemap`,
+    {
+      resolve: `gatsby-plugin-sitemap`,
+      options: {
+        // /for-llms is noindex; keeping it out of the sitemap so the two signals match.
+        excludes: [`/for-llms`],
+      },
+    },
     {
       resolve: `gatsby-plugin-robots-txt`,
       options: {
