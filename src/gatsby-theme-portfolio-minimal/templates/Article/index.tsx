@@ -28,7 +28,7 @@ const SITE_URL = 'https://mazenemam19.vercel.app';
 
 export default function ArticleTemplate(props: ArticleTemplateProps): React.ReactElement {
     const article = props.pageContext.article;
-    const { author, avatar, bio } = useSiteMetadata();
+    const { author, avatar } = useSiteMetadata();
     const bannerImage = article.banner?.src?.childImageSharp?.gatsbyImageData.images.fallback?.src;
 
     // Full ordered list (newest first) to derive prev/next without build-time plumbing.
@@ -123,7 +123,7 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                         <div className={classes.Content} dangerouslySetInnerHTML={{ __html: article.body }} />
                     </section>
 
-                    {/* Row 1: tags + share, one line, thin divider below. */}
+                    {/* Spec 26.12: one row tags|share, divider, author block w/ CTA, divider, pager text-links. */}
                     <div className={end.MetaRow}>
                         <span className={end.Tags}>
                             {article.keywords &&
@@ -134,7 +134,6 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                                 ))}
                         </span>
                         <span aria-label="Share this article" className={end.Share}>
-                            Share:
                             <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener noreferrer">
                                 LinkedIn
                             </a>
@@ -145,36 +144,38 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                         </span>
                     </div>
 
-                    {/* Row 2: author block, left-aligned to post text edge, CTA inside. */}
                     <section aria-label="About the author" className={end.Author}>
-                        {avatar?.childImageSharp?.gatsbyImageData && (
-                            <GatsbyImage
-                                image={avatar.childImageSharp.gatsbyImageData}
-                                alt={author}
-                                className={end.Avatar}
-                            />
-                        )}
-                        <div className={end.AuthorBody}>
-                            <h2 className={end.AuthorName}>{author}</h2>
-                            <p className={end.AuthorBio}>{bio}</p>
-                            <p className={end.CtaHeading}>Want this kind of thinking on your team?</p>
-                            <p className={end.CtaSub}>I&apos;m open to 20 h/week frontend roles.</p>
-                            <p className={end.CtaActions}>
-                                <a className={end.CtaButton} href={`${SITE_URL}/Mazen_Emam_Software_Engineer_Fulltime.pdf`}>
-                                    Download CV
-                                </a>
-                                <a className={end.Mail} href="mailto:mazenemam19@proton.me">
-                                    mazenemam19@proton.me
-                                </a>
-                            </p>
+                        <h2 className={end.CtaHeading}>Want this kind of thinking on your team?</h2>
+                        <div className={end.AuthorRow}>
+                            {avatar?.childImageSharp?.gatsbyImageData && (
+                                <GatsbyImage
+                                    image={avatar.childImageSharp.gatsbyImageData}
+                                    alt={author}
+                                    className={end.Avatar}
+                                />
+                            )}
+                            <div className={end.AuthorBody}>
+                                <p className={end.AuthorBio}>
+                                    I&apos;m Mazen Emam, a frontend engineer in Germany with 4 years of
+                                    shipping fast, dependable web UIs in React and TypeScript. I&apos;m
+                                    open to 20 h/week roles.
+                                </p>
+                                <p className={end.CtaActions}>
+                                    <a className={end.CtaButton} href={`${SITE_URL}/Mazen_Emam_Software_Engineer_Fulltime.pdf`}>
+                                        Download CV
+                                    </a>
+                                    <a className={end.Mail} href="mailto:mazenemam19@proton.me">
+                                        mazenemam19@proton.me
+                                    </a>
+                                </p>
+                            </div>
                         </div>
                     </section>
 
-                    {/* Row 3: newer/older cards, last. */}
                     {(newer || older) && (
                         <nav aria-label="Article navigation" className={end.Pager}>
                             {newer ? (
-                                <Link to={newer.slug} className={end.PagerCard}>
+                                <Link to={newer.slug} className={end.PagerLink}>
                                     <span className={end.PagerDir}>← Newer</span>
                                     <span className={end.PagerTitle}>{newer.title}</span>
                                 </Link>
@@ -182,7 +183,7 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                                 <span />
                             )}
                             {older && (
-                                <Link to={older.slug} className={[end.PagerCard, end.PagerCardNext].join(' ')}>
+                                <Link to={older.slug} className={[end.PagerLink, end.PagerLinkNext].join(' ')}>
                                     <span className={end.PagerDir}>Older →</span>
                                     <span className={end.PagerTitle}>{older.title}</span>
                                 </Link>

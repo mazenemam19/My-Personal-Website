@@ -1,17 +1,16 @@
-/* Post-end redesign per Mazen's spec:
-   1) tags + share on one row, 2) author block with CTA inside, 3) pager last.
-   Thin dividers only; one column on phones. */
+/* Post-end redesign v2 (Mazen spec 26.12 ~23:12):
+   tags | share plain links · divider · heading + 64px photo beside bio ·
+   divider · pager as plain text links. No pills, no cards, no all-caps. */
 
-/* ── Row 1: tags + share ─────────────────────────────── */
+/* ── 1: tags left, share right (plain links) ─────────── */
 .MetaRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem 2rem;
+    gap: 0.75rem 2rem;
     flex-wrap: wrap;
     margin: 2.5rem 0 0;
     padding: 1.25rem 0;
-    border-top: 1px solid var(--tertiary-color);
     border-bottom: 1px solid var(--tertiary-color);
 }
 
@@ -34,9 +33,7 @@
 .Share {
     display: inline-flex;
     align-items: center;
-    gap: 1rem;
-    color: var(--subtext-color);
-    font-size: 0.9rem;
+    gap: 1.25rem;
 }
 
 .Share a {
@@ -50,15 +47,30 @@
     text-decoration: underline;
 }
 
-/* ── Row 2: author block ─────────────────────────────── */
+/* ── 3: author block ─────────────────────────────────── */
 .Author {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.25rem;
-    margin: 2rem 0;
+    margin: 1.75rem 0;
 }
 
+.CtaHeading {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-color);
+}
+
+.AuthorRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    margin-top: 1rem;
+}
+
+/* 100px square — same value the theme uses site-wide (AuthorSnippet + 100x100 query). */
 .Avatar {
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     flex-shrink: 0;
 }
@@ -67,30 +79,11 @@
     min-width: 0;
 }
 
-.AuthorName {
-    margin: 0;
-    font-size: 1.25rem;
-    line-height: 1.3;
-    color: var(--text-color);
-}
-
 .AuthorBio {
-    margin: 0.5rem 0 0;
+    margin: 0;
     color: var(--subtext-color);
     line-height: 1.6;
     max-width: 58ch;
-}
-
-.CtaHeading {
-    margin: 1.25rem 0 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text-color);
-}
-
-.CtaSub {
-    margin: 0.25rem 0 0;
-    color: var(--subtext-color);
 }
 
 .CtaActions {
@@ -101,12 +94,14 @@
     margin: 1rem 0 0;
 }
 
-/* Theme Button recipe (same look as header Resume button). */
+/* Only filled button on the block (theme Button recipe). */
 .CtaButton {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     background-color: var(--primary-color);
     color: var(--background-color);
-    padding: 0.8rem 1.5rem;
+    padding: 0.55rem 1.5rem;
     border-radius: var(--border-radius);
     font-size: 1rem;
     font-weight: 700;
@@ -121,11 +116,13 @@
 }
 
 .Mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--text-color);
     font-weight: 400;
     text-decoration: none;
     border-bottom: 1px solid var(--subtext-color);
-    padding-bottom: 2px;
 }
 
 .Mail:hover,
@@ -133,46 +130,38 @@
     border-bottom-color: var(--primary-color);
 }
 
-/* ── Row 3: newer/older cards ────────────────────────── */
+/* ── 5: pager as plain text links ────────────────────── */
 .Pager {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin: 2rem 0;
-    padding-top: 1.5rem;
+    gap: 2rem; /* 32px */
+    align-items: start; /* tops aligned */
+    margin: 0;
+    padding: 1.25rem 0 0.5rem;
     border-top: 1px solid var(--tertiary-color);
 }
 
-.PagerCard {
-    display: flex;
+.PagerLink {
+    display: inline-flex;
     flex-direction: column;
-    gap: 0.35rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--tertiary-color);
-    border-radius: var(--border-radius);
-    background-color: var(--card-background-color);
+    gap: 0.15rem;
+    padding: 0.5rem 0;
     color: var(--text-color);
     text-decoration: none;
-    transition: box-shadow 0.3s ease-out, transform 0.2s ease-out;
-    min-height: 5.5rem;
 }
 
-.PagerCard:hover,
-.PagerCard:active {
-    box-shadow: 0 6px 18px var(--box-shadow-hover-color);
-    transform: translateY(-2px);
+.PagerLink:hover .PagerTitle,
+.PagerLink:active .PagerTitle {
+    text-decoration: underline;
 }
 
-.PagerCardNext {
-    align-items: flex-end;
+.PagerLinkNext {
     text-align: right;
+    align-items: flex-end;
 }
 
 .PagerDir {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-size: 0.85rem;
     color: var(--subtext-color);
 }
 
@@ -182,18 +171,31 @@
     line-height: 1.4;
 }
 
-/* ── Phones: everything one column ───────────────────── */
+/* ── 6: phones — one column, 44px tap targets ────────── */
 @media (max-width: 600px) {
     .MetaRow {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .Author {
+    .Share a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .AuthorRow {
         flex-direction: column;
     }
 
     .Pager {
         grid-template-columns: 1fr;
+    }
+
+    .PagerLink,
+    .PagerLinkNext {
+        align-items: flex-start;
+        text-align: left;
+        min-height: 44px;
     }
 }
