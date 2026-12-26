@@ -16,6 +16,7 @@ public
 .vscode
 .playwright-mcp
 .openclaw
+memory/
 
 # misc
 .DS_Store
