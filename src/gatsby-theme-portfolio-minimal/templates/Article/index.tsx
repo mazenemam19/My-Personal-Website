@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import { Page } from 'gatsby-theme-portfolio-minimal/src/components/Page';
 import { Seo } from 'gatsby-theme-portfolio-minimal/src/components/Seo';
-import { useSiteMetadata } from 'gatsby-theme-portfolio-minimal/src/hooks/useSiteMetadata';
+import { AuthorSnippet } from 'gatsby-theme-portfolio-minimal/src/components/AuthorSnippet';
 import { ArticleTemplateData } from 'gatsby-theme-portfolio-minimal/src/templates/Article/data';
 import * as classes from 'gatsby-theme-portfolio-minimal/src/templates/Article/style.module.css';
 import * as end from './post_end.module.css';
@@ -28,7 +28,6 @@ const SITE_URL = 'https://mazenemam19.vercel.app';
 
 export default function ArticleTemplate(props: ArticleTemplateProps): React.ReactElement {
     const article = props.pageContext.article;
-    const { avatar } = useSiteMetadata();
     const bannerImage = article.banner?.src?.childImageSharp?.gatsbyImageData.images.fallback?.src;
 
     // Full ordered list (newest first) to derive prev/next without build-time plumbing.
@@ -153,7 +152,7 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                         <nav aria-label="Article navigation" className={end.Pager}>
                             {newer ? (
                                 <Link to={newer.slug} className={end.PagerCard}>
-                                    <span className={end.PagerDir}>↑ Newer</span>
+                                    <span className={end.PagerDir}>← Newer</span>
                                     <span className={end.PagerTitle}>{newer.title}</span>
                                 </Link>
                             ) : (
@@ -161,30 +160,18 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                             )}
                             {older && (
                                 <Link to={older.slug} className={[end.PagerCard, end.PagerCardNext].join(' ')}>
-                                    <span className={end.PagerDir}>↓ Older</span>
+                                    <span className={end.PagerDir}>Older →</span>
                                     <span className={end.PagerTitle}>{older.title}</span>
                                 </Link>
                             )}
                         </nav>
                     )}
 
-                    {/* Author = CTA, one section: byline, pitch, CV/email. Replaces the theme's AuthorSnippet. */}
-                    <section aria-label="About the author" className={end.Cta}>
-                        <div className={end.CtaHead}>
-                            {avatar?.childImageSharp?.gatsbyImageData && (
-                                <GatsbyImage
-                                    image={avatar.childImageSharp.gatsbyImageData}
-                                    alt="Mazen Emam"
-                                    className={end.CtaAvatar}
-                                />
-                            )}
-                            <div>
-                                <span className={end.CtaByline}>Written by</span>
-                                <h2 className={end.CtaTitle}>Mazen Emam</h2>
-                            </div>
-                        </div>
+                    {/* Hire CTA: heading kept per Mazen's pick; author byline stays the theme's clean snippet below. */}
+                    <section aria-label="Work with me" className={end.Cta}>
+                        <h2 className={end.CtaTitle}>Want this kind of thinking on your team?</h2>
                         <p className={end.CtaText}>
-                            Frontend engineer — React, TypeScript, 4 years, based in Germany, open to new roles.
+                            I&apos;m open to new frontend roles in Germany — React, TypeScript, 4 years in production.
                         </p>
                         <p className={end.CtaActions}>
                             <a className={end.CtaPrimary} href={`${SITE_URL}/Mazen_Emam_Software_Engineer_Fulltime.pdf`}>
@@ -194,6 +181,10 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                                 mazenemam19@proton.me
                             </a>
                         </p>
+                    </section>
+
+                    <section className={classes.Footer}>
+                        <AuthorSnippet />
                     </section>
                 </article>
             </Page>

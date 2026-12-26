@@ -106,27 +106,6 @@
     box-shadow: 0 4px 16px var(--box-shadow-color);
 }
 
-.CtaHead {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
-}
-
-.CtaAvatar {
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.CtaByline {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--subtext-color);
-}
-
 .CtaTitle {
     margin: 0 0 0.5rem;
     font-size: 1.4rem;
