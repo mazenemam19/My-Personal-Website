@@ -31,7 +31,6 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
     const { author, avatar } = useSiteMetadata();
     const bannerImage = article.banner?.src?.childImageSharp?.gatsbyImageData.images.fallback?.src;
 
-    // Full ordered list (newest first) to derive prev/next without build-time plumbing.
     const { allArticle } = useStaticQuery(graphql`
         query ArticleSiblingsQuery {
             allArticle(sort: { date: DESC }) {
@@ -44,7 +43,6 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
     `);
     const siblings: Sibling[] = allArticle.siblings;
     const idx = siblings.findIndex((s) => s.slug === article.slug);
-    // date DESC: index-1 = newer, index+1 = older
     const newer = idx > 0 ? siblings[idx - 1] : null;
     const older = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
 
@@ -123,7 +121,6 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                         <div className={classes.Content} dangerouslySetInnerHTML={{ __html: article.body }} />
                     </section>
 
-                    {/* Spec 26.12: one row tags|share, divider, author block w/ CTA, divider, pager text-links. */}
                     <div className={end.MetaRow}>
                         <span className={end.Tags}>
                             {article.keywords &&

@@ -46,10 +46,6 @@ function scrollToHash() {
   observer.observe(document.body, { childList: true, subtree: true });
 }
 
-// --- GA4 custom events (Mazen's "measure behavior" order, 26.12.2026) ---
-// Delegated listeners: no theme components to touch. Fires resume_download,
-// contact_click, external_link_click, scroll_depth — GA4 reported "Key events: 0"
-// because nothing was ever instrumented.
 let maxSeenPercent = 0;
 let depthPath = "/";
 

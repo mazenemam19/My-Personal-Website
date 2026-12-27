@@ -1,9 +1,19 @@
 const fs = require("fs");
 const path = require("path");
 
-// The theme registers gatsby-plugin-sitemap itself (without our excludes),
-// and its instance writes sitemap-0.xml last. Deterministic cleanup:
-// drop entries whose <loc> path is excluded, after build.
+exports.onCreatePage = ({ page, actions }) => {
+  if (page.path !== "/blog") return;
+  const articles = page.context && page.context.articles;
+  if (!Array.isArray(articles) || articles.length === 0) return;
+  if (!("body" in articles[0])) return;
+  page.context = {
+    ...page.context,
+    // Same article objects feed each Article page's context; never mutate in place.
+    articles: articles.map(({ body, ...rest }) => rest),
+  };
+  actions.createPage(page);
+};
+
 const EXCLUDED = ["/for-llms"];
 
 exports.onPostBuild = ({ reporter }) => {
@@ -11,7 +21,6 @@ exports.onPostBuild = ({ reporter }) => {
   if (!fs.existsSync(sitemap)) return;
   const xml = fs.readFileSync(sitemap, "utf8");
 
-  // Each entry ends with </url>; filter whole <url>...</url> blocks by their loc.
   const out = xml.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
     const m = block.match(/<loc>([^<]+)<\/loc>/);
     if (!m) return block;

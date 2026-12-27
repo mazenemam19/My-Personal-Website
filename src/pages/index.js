@@ -23,7 +23,7 @@ export default function IndexPage() {
         description={settings.siteMetadata.description}
         useTitleTemplate={false}
       />
-      {/* Splash replaced the whole page HTML with the logo animation, so Google/crawlers got an empty body with no h1. Keep the animation off. */}
+      {/* Splash replaces page HTML with the animation — crawlers see an empty body. */}
       <Page useSplashScreenAnimation={false}>
         <HeroSection sectionId="hero" />
         <ArticlesSection sectionId='articles' heading='Latest Articles' sources={["Blog"]} />

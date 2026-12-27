@@ -1,8 +1,3 @@
-/* Post-end redesign v2 (Mazen spec 26.12 ~23:12):
-   tags | share plain links · divider · heading + 64px photo beside bio ·
-   divider · pager as plain text links. No pills, no cards, no all-caps. */
-
-/* ── 1: tags left, share right (plain links) ─────────── */
 .MetaRow {
     display: flex;
     align-items: center;
@@ -21,7 +16,6 @@
     flex-wrap: wrap;
 }
 
-/* Same chip recipe the theme uses inside .Body (scoped there, restated here). */
 .Tags span {
     font-size: 0.875rem;
     background-color: var(--tertiary-color);
@@ -47,7 +41,6 @@
     text-decoration: underline;
 }
 
-/* ── 3: author block ─────────────────────────────────── */
 .Author {
     margin: 1.75rem 0;
 }
@@ -67,7 +60,6 @@
     margin-top: 1rem;
 }
 
-/* 100px square — same value the theme uses site-wide (AuthorSnippet + 100x100 query). */
 .Avatar {
     width: 100px;
     height: 100px;
@@ -94,7 +86,6 @@
     margin: 1rem 0 0;
 }
 
-/* Only filled button on the block (theme Button recipe). */
 .CtaButton {
     display: inline-flex;
     align-items: center;
@@ -115,12 +106,11 @@
     box-shadow: 0 6px 18px var(--box-shadow-hover-color);
 }
 
-/* Same face as the home Contact section's email: measured — rgb(170,170,170) = subtext, w400, underlined. */
 .Mail {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 1.125rem; /* 18px — home Contact email measures 18px */
+    font-size: 1.125rem;
     color: var(--subtext-color);
     font-weight: 400;
     text-decoration: underline;
@@ -131,12 +121,11 @@
     opacity: 0.75;
 }
 
-/* ── 5: pager as plain text links ────────────────────── */
 .Pager {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem; /* 32px */
-    align-items: start; /* tops aligned */
+    gap: 2rem;
+    align-items: start;
     margin: 0;
     padding: 1.25rem 0 0.5rem;
     border-top: 1px solid var(--tertiary-color);
@@ -172,7 +161,6 @@
     line-height: 1.4;
 }
 
-/* ── 6: phones — one column, 44px tap targets ────────── */
 @media (max-width: 600px) {
     .MetaRow {
         flex-direction: column;

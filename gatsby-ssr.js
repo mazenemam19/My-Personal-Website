@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/react";
 
 const { siteUrl } = require("./content/settings.json").siteMetadata;
 
-// One canonical link per page (home + blog articles) — prevents duplicate-URL dilution in Google.
 export const onRenderBody = ({ setHeadComponents, pathname }) => {
   const path = pathname === "/" ? "/" : String(pathname || "/").replace(/\/+$/, "");
   setHeadComponents([
