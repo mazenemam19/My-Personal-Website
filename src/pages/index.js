@@ -2,12 +2,12 @@ import React from "react";
 import {
   AboutSection,
   ArticlesSection,
-  ContactSection,
   HeroSection,
   InterestsSection,
   Page,
   ProjectsSection,
 } from "gatsby-theme-portfolio-minimal";
+import { ContactSection } from "../gatsby-theme-portfolio-minimal/sections/Contact";
 import SeoWrapper from "../components/SeoWrapper";
 import { TestimonialsSection } from "../components/TestimonialsSection";
 import testimonialsData from "../../content/sections/testimonials/testimonials.json";

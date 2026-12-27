@@ -1,0 +1,28 @@
+.Text {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--subtext-color);
+    line-height: 1.6;
+    max-width: 58ch;
+}
+
+.Row {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.Avatar {
+    flex-shrink: 0;
+}
+
+.Avatar img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .Row {
+        flex-direction: column;
+    }
+}
