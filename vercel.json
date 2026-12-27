@@ -1,3 +1,7 @@
 {
-  "buildCommand": "gatsby clean && gatsby build"
+  "buildCommand": "gatsby clean && gatsby build",
+  "rewrites": [
+    { "source": "/metrics/gtag/js", "destination": "https://www.googletagmanager.com/gtag/js" },
+    { "source": "/metrics/g/collect", "destination": "https://www.google-analytics.com/g/collect" }
+  ]
 }

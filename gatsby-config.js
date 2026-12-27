@@ -94,8 +94,12 @@ module.exports = {
       resolve: `gatsby-plugin-google-gtag`,
       options: {
         trackingIds: ["G-ZNP2T1GXDP"],
+        gtagConfig: {
+          transport_url: "https://mazenemam19.vercel.app/metrics",
+        },
         pluginConfig: {
           head: true,
+          origin: "/metrics",
         },
       },
     },
