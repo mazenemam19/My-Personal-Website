@@ -222,8 +222,8 @@ importers:
         specifier: 4.6.5
         version: 4.6.5(@babel/core@7.29.21(supports-color@8.1.1))(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)
       gatsby-transformer-sharp:
-        specifier: 5.16.0
-        version: 5.16.0(gatsby-plugin-sharp@5.16.0(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1))(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1)
+        specifier: 5.16.1
+        version: 5.16.1(gatsby-plugin-sharp@5.16.0(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1))(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1)
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -3699,8 +3699,8 @@ packages:
     peerDependencies:
       gatsby: ^5.0.0-next
 
-  gatsby-transformer-sharp@5.16.0:
-    resolution: {integrity: sha512-nRmA4JYfMjMP44T76HU8P56g2LnmdnN5LCLW0uJQBsbDKMCMnzxGyvNu3UPEqpQ+kfW9P6MVmDR50JAJezH9og==}
+  gatsby-transformer-sharp@5.16.1:
+    resolution: {integrity: sha512-32JrikDoiW88bJ9hd5sWX7C3DauS3/uyvUPU+aiE1baSNFXV/Yo+psdIDpDX7XbWzIpcNnR7vSpnz2EfNqKlyg==}
     engines: {node: '>=18.0.0 <26'}
     peerDependencies:
       gatsby: ^5.0.0-next
@@ -11131,7 +11131,7 @@ snapshots:
       gatsby-source-filesystem: 5.16.1(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))
       gatsby-transformer-json: 5.16.1(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))
       gatsby-transformer-remark: 6.16.1(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(supports-color@8.1.1)
-      gatsby-transformer-sharp: 5.16.0(gatsby-plugin-sharp@5.16.0(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1))(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1)
+      gatsby-transformer-sharp: 5.16.1(gatsby-plugin-sharp@5.16.0(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1))(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1)
       js-cookie: 3.0.8
       mini-svg-data-uri: 1.4.4
       normalize.css: 8.0.1
@@ -11187,7 +11187,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  gatsby-transformer-sharp@5.16.0(gatsby-plugin-sharp@5.16.0(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1))(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1):
+  gatsby-transformer-sharp@5.16.1(gatsby-plugin-sharp@5.16.0(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1))(gatsby@5.16.2(babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@5.0.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(type-fest@0.21.3)(typescript@5.9.3))(graphql@16.12.0)(supports-color@8.1.1):
     dependencies:
       '@babel/runtime': 7.28.6
       bluebird: 3.7.2
