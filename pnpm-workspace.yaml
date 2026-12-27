@@ -1,0 +1,18 @@
+# pnpm >=11 reads settings here, NOT .npmrc (auth only lives there now).
+# Gatsby's webpack expects a flat npm-style node_modules; isolated layout
+# hides transitive deps (gatsby-link, prop-types, react-helmet...) => "Can't resolve".
+nodeLinker: hoisted
+
+# pnpm >=10 blocks postinstall scripts unless explicitly allowed.
+# sharp/lmdb/msgpackr-extract need native builds (sharp 0.32.x downloads
+# libvips at install time; without this, gatsby "load plugins" dies on Vercel).
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: false
+  core-js-pure: false
+  es5-ext: false
+  gatsby: false
+  gatsby-cli: false
+  lmdb: true
+  msgpackr-extract: true
+  sharp: true
