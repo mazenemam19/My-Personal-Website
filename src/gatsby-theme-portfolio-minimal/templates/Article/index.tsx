@@ -162,7 +162,7 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                                         Download CV
                                     </a>
                                     <a className={end.Mail} href="mailto:mazenemam19@proton.me">
-                                        mazenemam19@proton.me
+                                        Get in touch
                                     </a>
                                 </p>
                             </div>

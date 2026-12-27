@@ -110,15 +110,23 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 1.125rem;
-    color: var(--subtext-color);
-    font-weight: 400;
-    text-decoration: underline;
+    font-size: 1rem;
+    color: var(--primary-color);
+    background: linear-gradient(to right, var(--primary-color) 50%, var(--background-color) 50%);
+    background-size: 205% 100%;
+    background-position: right bottom;
+    border: 0.125rem solid var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: 0.25rem 1.25rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.1s ease-out;
 }
 
 .Mail:hover,
 .Mail:active {
-    opacity: 0.75;
+    background-position: left bottom;
+    color: var(--background-color);
 }
 
 .Pager {
