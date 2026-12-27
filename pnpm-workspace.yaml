@@ -1,3 +1,5 @@
+# Required: Gatsby webpack needs flat node_modules; sharp/lmdb need their
+# install scripts. Removing these breaks builds.
 nodeLinker: hoisted
 
 allowBuilds:
