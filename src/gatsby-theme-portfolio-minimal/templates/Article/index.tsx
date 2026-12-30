@@ -8,6 +8,7 @@ import { useSiteMetadata } from 'gatsby-theme-portfolio-minimal/src/hooks/useSit
 import { ArticleTemplateData } from 'gatsby-theme-portfolio-minimal/src/templates/Article/data';
 import * as classes from 'gatsby-theme-portfolio-minimal/src/templates/Article/style.module.css';
 import * as end from './post_end.module.css';
+import { Giscus } from '../../../components/Giscus';
 
 require('gatsby-theme-portfolio-minimal/src/globalStyles/prism.css');
 
@@ -187,6 +188,7 @@ export default function ArticleTemplate(props: ArticleTemplateProps): React.Reac
                             )}
                         </nav>
                     )}
+                    <Giscus term={article.slug} />
                 </article>
             </Page>
         </>
