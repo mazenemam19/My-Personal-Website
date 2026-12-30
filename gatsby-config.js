@@ -124,38 +124,9 @@ module.exports = {
         disableGatsbyPluginOffline: true,
       },
     },
-    {
-      resolve: `gatsby-plugin-offline`,
-      options: {
-        workboxConfig: {
-          cacheId: `mazen-personal-website`,
-          runtimeCaching: [
-            {
-              urlPattern: /(\.js$|static\/)/,
-              handler: `CacheFirst`,
-            },
-            {
-              urlPattern: /\.css$/,
-              handler: `NetworkFirst`,
-              options: {
-                networkTimeoutSeconds: 3,
-              },
-            },
-            {
-              urlPattern: /^https?:.*\/page-data\/.*\.json/,
-              handler: `StaleWhileRevalidate`,
-            },
-            {
-              urlPattern: /^https?:.*\.(png|jpg|jpeg|webp|avif|svg|gif|tiff|woff|woff2|json)$/,
-              handler: `StaleWhileRevalidate`,
-            },
-            {
-              urlPattern: /^https?:\/\/fonts\.googleapis\.com\/css/,
-              handler: `StaleWhileRevalidate`,
-            },
-          ],
-        },
-      },
-    },
+    // gatsby-plugin-offline removed 30.12.2026: its service worker served stale
+    // navigation responses after redeploys ("site unreachable" with no network
+    // attempt in profiles that had visited before). Offline PWA is not worth an
+    // invisible cache for a portfolio site.
   ],
 };
