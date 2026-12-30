@@ -55,6 +55,18 @@ function sendGaEvent(name, params) {
   }
 }
 
+function applySelfLabel() {
+  if (typeof window === "undefined" || process.env.NODE_ENV !== "production") return;
+  let label;
+  try {
+    label = localStorage.getItem("mazen-self-device");
+  } catch {
+    return;
+  }
+  if (!label || typeof window.gtag !== "function") return;
+  window.gtag("set", "user_properties", { device_label: label });
+}
+
 function registerGaEvents() {
   if (typeof window === "undefined" || process.env.NODE_ENV !== "production") return;
   depthPath = window.location.pathname;
@@ -93,6 +105,7 @@ function registerGaEvents() {
 }
 
 export const onInitialClientRender = () => {
+  applySelfLabel();
   registerGaEvents();
   scrollToHash();
 };
@@ -101,6 +114,7 @@ export const onRouteUpdate = () => {
   if (typeof window !== "undefined") {
     maxSeenPercent = 0;
     depthPath = window.location.pathname;
+    applySelfLabel();
   }
   scrollToHash();
 };

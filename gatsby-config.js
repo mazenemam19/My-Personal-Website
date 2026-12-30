@@ -10,8 +10,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-sitemap`,
       options: {
-        // /for-llms is noindex; keeping it out of the sitemap so the two signals match.
-        excludes: [`/for-llms`],
+        // /for-llms and /self are noindex; keeping them out of the sitemap so the two signals match.
+        excludes: [`/for-llms`, `/self`],
       },
     },
     {
