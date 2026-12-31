@@ -1,6 +1,6 @@
 ---
 title: "Automate the Boring Stuff: Work Impact Analysis"
-description: "Automate the Boring Stuff: Work Impact Analysis..."
+description: "I piped Jira and GitHub data into Notion to track my work automatically — then found the dashboard still didn't answer the question that matters."
 date: "2025-11-13"
 banner:
   src: "./images/banner.jpg"

@@ -1,6 +1,6 @@
 ---
 title: "Boost Your `React` Performance: How to Use the useCallback Hook"
-description: "Boost Your `React` Performance: How to Use the useCallback Hook..."
+description: "useCallback stops needless child re-renders by memoizing function references — how to spot which functions are worth memoizing and which are noise."
 date: "2023-07-07"
 banner:
   src: "./banner.jpg"

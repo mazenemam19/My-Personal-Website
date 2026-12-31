@@ -1,6 +1,6 @@
 ---
 title: "Exploring Webpack"
-description: "Exploring Webpack..."
+description: "Webpack demystified: bundles, chunks, bundle size, code splitting and dynamic imports, explored hands-on with a real React project."
 date: "2024-05-08"
 banner:
   src: "./banner.jpg"

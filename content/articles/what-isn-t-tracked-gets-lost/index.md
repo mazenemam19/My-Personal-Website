@@ -1,6 +1,6 @@
 ---
 title: "What Isn’t Tracked Gets Lost"
-description: "What Isn’t Tracked Gets Lost..."
+description: "Unlogged lessons evaporate: why I keep a running list of gotchas, fixes and wins when joining a new codebase — and how writing them down compounds."
 date: "2025-12-21"
 banner:
   src: "./banner.jpg"

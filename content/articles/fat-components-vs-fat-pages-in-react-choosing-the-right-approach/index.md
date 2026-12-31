@@ -1,6 +1,6 @@
 ---
 title: "Fat Components vs. Fat Pages in React: Choosing the Right Approach"
-description: "Fat Components vs. Fat Pages in React: Choosing the Right Approach..."
+description: "Fat components or fat pages? A moving-house analogy, practical examples, and the trade-offs that decide where your React logic should live."
 date: "2023-09-26"
 banner:
   src: "./banner.jpg"

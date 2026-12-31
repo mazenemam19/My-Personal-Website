@@ -1,6 +1,6 @@
 ---
 title: "Gradual TypeScript Adoption in React"
-description: "Gradual TypeScript Adoption in React..."
+description: "We adopted TypeScript in a mid-sized React app without a big-bang rewrite — the gradual migration strategy our team used, and what it actually cost."
 date: "2025-02-23"
 banner:
   src: "./banner.jpg"

@@ -1,6 +1,6 @@
 ---
 title: "Level Up Your Pre-Commit Hook: Beyond Formatting"
-description: "Level Up Your Pre-Commit Hook: Beyond Formatting..."
+description: "Beyond formatting: wiring ESLint and more into one Bash pre-commit hook that refuses bad commits before they ever reach the branch."
 date: "2025-03-03"
 banner:
   src: "./banner.jpg"

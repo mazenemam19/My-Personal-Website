@@ -1,6 +1,6 @@
 ---
 title: "Migrating from Create-React-App to Vite: Boosting Performance in Legacy Applications"
-description: "Migrating from Create-React-App to Vite: Boosting Performance in Legacy Applications..."
+description: "Moving a sluggish legacy create-react-app codebase to Vite: why we finally switched, what the migration took, and the dev-speed relief after."
 date: "2024-08-17"
 banner:
   src: "./banner.jpg"

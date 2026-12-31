@@ -1,6 +1,6 @@
 ---
 title: "Automating Code Formatting with Bash and Prettier"
-description: "Automating Code Formatting with Bash and Prettier..."
+description: "A Bash pre-commit hook that runs Prettier on staged files only — no editor plugins, no CI surprises, just code that formats itself before every commit."
 date: "2023-06-22"
 banner:
   src: "./banner.jpg"
