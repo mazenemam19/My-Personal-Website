@@ -7,8 +7,10 @@ import { ArticleCard } from 'gatsby-theme-portfolio-minimal/src/components/Artic
 import { Button, ButtonType } from 'gatsby-theme-portfolio-minimal/src/components/Button';
 import { ArticleTemplateData } from 'gatsby-theme-portfolio-minimal/src/templates/Article/data';
 import * as classes from 'gatsby-theme-portfolio-minimal/src/templates/ArticleListing/style.module.css';
-import * as sectionClasses from 'gatsby-theme-portfolio-minimal/src/components/Section/style.module.css';
 import { pluralize } from 'gatsby-theme-portfolio-minimal/src/utils/pluralize';
+
+const BLOG_DESCRIPTION =
+    'Articles by Mazen Emam on React, TypeScript, frontend architecture, automation and developer productivity — plus notes on working in Germany.';
 
 interface ArticleListingTemplateProps {
     pageContext: {
@@ -53,10 +55,13 @@ export default function ArticleListingTemplate(props: ArticleListingTemplateProp
 
     return (
         <>
-            <Seo title={`All ${entities}`} useTitleTemplate={true} />
+            <Seo title={`All ${entities}`} description={BLOG_DESCRIPTION} useTitleTemplate={true} />
             <Page>
-                <Section anchor="articleListing">
-                    <h1 className={sectionClasses.Heading}>{entities}</h1>
+                <Section anchor="articleListing" heading={entities}>
+                    <p className={classes.Intro}>
+                        Thoughts, lessons, and practical guides from building software, exploring
+                        technology, and navigating life and work in Germany.
+                    </p>
                     <div className={classes.Filter}>
                         Select categories to filter {entities.toLocaleLowerCase()}
                         <Slider additionalClasses={[classes.Options]}>
