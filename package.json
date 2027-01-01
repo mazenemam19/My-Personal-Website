@@ -13,6 +13,7 @@
     "node": "24.x"
   },
   "dependencies": {
+    "@fontsource/fira-code": "^6.0.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "ajv": "^8.21.0",

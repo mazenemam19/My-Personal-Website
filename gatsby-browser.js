@@ -3,6 +3,8 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 // import Banner from "./src/components/banners/ceasefire";
 import './gatsby-browser.css'
+import '@fontsource/fira-code/400.css';
+import '@fontsource/fira-code/700.css';
 
 let hashObserver;
 

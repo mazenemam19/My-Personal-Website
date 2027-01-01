@@ -2,11 +2,11 @@ import React from "react";
 import {
   AboutSection,
   ArticlesSection,
-  HeroSection,
   InterestsSection,
   Page,
   ProjectsSection,
 } from "gatsby-theme-portfolio-minimal";
+import { HeroSection } from "../gatsby-theme-portfolio-minimal/sections/Hero";
 import { ContactSection } from "../gatsby-theme-portfolio-minimal/sections/Contact";
 import SeoWrapper from "../components/SeoWrapper";
 import { TestimonialsSection } from "../components/TestimonialsSection";

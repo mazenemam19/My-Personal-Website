@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/fira-code':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(react@18.3.1)
@@ -915,6 +918,9 @@ packages:
 
   '@expo/sudo-prompt@9.3.2':
     resolution: {integrity: sha512-HHQigo3rQWKMDzYDLkubN5WQOYXJJE2eNqIQC2axC2iO3mHdwnIR7FgZVvHWtBwAdzBgAP0ECp8KqS8TiMKvgw==}
+
+  '@fontsource/fira-code@6.0.1':
+    resolution: {integrity: sha512-YGLQR391SziXXa30RL0/MlJl/WvpPjmJcaJzYl+OIVJeKfmO4hMkMjcbVUUNJ47SvdE4KD3ed3+uZesQhr1XAg==}
 
   '@fontsource/roboto@4.5.8':
     resolution: {integrity: sha512-CnD7zLItIzt86q4Sj3kZUiLcBk1dSk81qcqgMGaZe7SQ1P8hFNxhMl5AZthK1zrDM5m74VVhaOpuMGIL4gagaA==}
@@ -7686,6 +7692,8 @@ snapshots:
       - supports-color
 
   '@expo/sudo-prompt@9.3.2': {}
+
+  '@fontsource/fira-code@6.0.1': {}
 
   '@fontsource/roboto@4.5.8': {}
 

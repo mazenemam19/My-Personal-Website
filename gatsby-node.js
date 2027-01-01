@@ -86,4 +86,19 @@ exports.onPostBuild = ({ reporter }) => {
     fs.writeFileSync(sitemap, out);
     reporter.info(`sitemap: removed ${EXCLUDED.join(", ")} entries from sitemap-0.xml`);
   }
+
+  // The theme's prism.css @imports Fira Code from fonts.googleapis.com, which is
+  // render-blocking (~750ms on throttled mobile). Fira Code is self-hosted via
+  // @fontsource in gatsby-browser.js, so the remote import is dropped here.
+  const publicDir = path.join(process.cwd(), "public");
+  for (const file of fs.readdirSync(publicDir)) {
+    if (!file.endsWith(".css")) continue;
+    const cssPath = path.join(publicDir, file);
+    const css = fs.readFileSync(cssPath, "utf8");
+    const stripped = css.replace(/@import\s+url\(['"]?https?:\/\/fonts\.googleapis\.com[^'")]*['"]?\);?/g, "");
+    if (stripped !== css) {
+      fs.writeFileSync(cssPath, stripped);
+      reporter.info(`css: stripped render-blocking Google Fonts import from ${file}`);
+    }
+  }
 };
